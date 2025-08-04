@@ -16,6 +16,7 @@ import (
 	"github.com/anacrolix/upnp"
 )
 
+// UdpSessionTimeout can be configured externally before the stack is created.
 var UdpSessionTimeout = 5 * time.Minute
 
 type UDPMapping struct {

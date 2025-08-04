@@ -40,6 +40,7 @@ type Config struct {
 	ExecuteOnStart []string `json:"executeOnStart"`
 	PCAP           PCAP     `json:"pcap"`
 	DNS            DNS      `json:"dns"`
+	UDP            *UDP     `json:"udp,omitempty"`
 	Routing        struct {
 		Rules []Rule `json:"rules"`
 	} `json:"routing"`
@@ -105,6 +106,10 @@ type DNS struct {
 	Servers []struct {
 		Address string `json:"address"`
 	}
+}
+
+type UDP struct {
+	SessionTimeout int `json:"sessionTimeout,omitempty"`
 }
 
 type Capture struct {

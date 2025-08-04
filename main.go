@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"time"
 	_ "net/http/pprof"
 	"os"
 	"os/exec"
@@ -20,6 +21,7 @@ import (
 	"github.com/DaniilSokolyuk/go-pcap2socks/core/device"
 	"github.com/DaniilSokolyuk/go-pcap2socks/core/option"
 	"github.com/DaniilSokolyuk/go-pcap2socks/proxy"
+	"github.com/DaniilSokolyuk/go-pcap2socks/tunnel"
 	"github.com/jackpal/gateway"
 	"gvisor.dev/gvisor/pkg/tcpip/stack"
 )
@@ -126,6 +128,13 @@ func main() {
 }
 
 func run(cfg *cfg.Config) error {
+	udpTimeout := tunnel.UdpSessionTimeout // Default value
+	if cfg.UDP != nil && cfg.UDP.SessionTimeout > 0 {
+		slog.Info("UDP session timeout", "seconds", cfg.UDP.SessionTimeout)
+		udpTimeout = time.Duration(cfg.UDP.SessionTimeout) * time.Second
+	}
+	tunnel.UdpSessionTimeout = udpTimeout // Still need to set this for the other path
+
 	// Find the interface first
 	ifce := findInterface(cfg.PCAP.InterfaceGateway)
 	slog.Info("Using ethernet interface", "interface", ifce.Name, "mac", ifce.HardwareAddr.String())
@@ -176,6 +185,7 @@ func run(cfg *cfg.Config) error {
 		TransportHandler: &core.Tunnel{},
 		MulticastGroups:  []net.IP{},
 		Options:          []option.Option{},
+		UdpTimeout:       udpTimeout,
 	}); err != nil {
 		slog.Error("create stack error", slog.Any("err", err))
 	}

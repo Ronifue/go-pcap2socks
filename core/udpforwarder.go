@@ -11,7 +11,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DaniilSokolyuk/go-pcap2socks/tunnel"
 	"github.com/sagernet/sing/common"
 	"github.com/sagernet/sing/common/udpnat"
 
@@ -119,9 +118,9 @@ func (ph proxyHandler) MD() *metadata.Metadata {
 	return mh
 }
 
-func withUDPNatHandler(handle func(adapter.UDPConn)) option.Option {
+func WithUDPNatHandler(handle func(adapter.UDPConn), timeout time.Duration) option.Option {
 	return func(s *stack.Stack) error {
-		udpForwarder := NewUDPForwarder(context.Background(), s, CreateProxyHandler(handle), int64(tunnel.UdpSessionTimeout.Seconds()))
+		udpForwarder := NewUDPForwarder(context.Background(), s, CreateProxyHandler(handle), int64(timeout.Seconds()))
 		s.SetTransportProtocolHandler(udp.ProtocolNumber, udpForwarder.HandlePacket)
 		return nil
 	}

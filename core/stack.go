@@ -2,6 +2,7 @@ package core
 
 import (
 	"net"
+	"time"
 
 	"github.com/DaniilSokolyuk/go-pcap2socks/core/adapter"
 	"github.com/DaniilSokolyuk/go-pcap2socks/core/option"
@@ -33,6 +34,8 @@ type Config struct {
 	// Options are supplement options to apply settings
 	// for the internal stack.
 	Options []option.Option
+
+	UdpTimeout time.Duration
 }
 
 var NicID tcpip.NICID
@@ -67,7 +70,7 @@ func CreateStack(cfg *Config) (*stack.Stack, error) {
 		// to stack and cause race condition.
 		// Initiate transport protocol (TCP/UDP) with given handler.
 		withTCPHandler(cfg.TransportHandler.HandleTCP),
-		withUDPNatHandler(cfg.TransportHandler.HandleUDP),
+		WithUDPNatHandler(cfg.TransportHandler.HandleUDP, cfg.UdpTimeout),
 
 		// Create stack NIC and then bind link endpoint to it.
 		withCreatingNIC(NicID, cfg.LinkEndpoint),
