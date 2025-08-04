@@ -182,7 +182,7 @@ func run(cfg *cfg.Config) error {
 
 	if _defaultStack, err = core.CreateStack(&core.Config{
 		LinkEndpoint:     _defaultDevice,
-		TransportHandler: &core.Tunnel{},
+		TransportHandler: &core.Tunnel{Config: cfg},
 		MulticastGroups:  []net.IP{},
 		Options:          []option.Option{},
 		UdpTimeout:       udpTimeout,

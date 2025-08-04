@@ -274,6 +274,24 @@ Blocks matching traffic.
 }
 ```
 
+## upnp
+
+Controls the UPnP (Universal Plug and Play) port mapping feature. This is useful for P2P applications that need to be reachable from the internet. By default, this is disabled.
+
+```json
+"upnp": {
+  "enabled": true
+}
+```
+
+### Fields:
+
+- **enabled**
+  - Type: Boolean
+  - Required: Yes
+  - Default: false
+  - Description: Set to `true` to enable automatic port mapping on your router.
+
 ## capture
 
 Debug feature for capturing packets to a file for analysis.

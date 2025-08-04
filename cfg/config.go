@@ -45,6 +45,7 @@ type Config struct {
 		Rules []Rule `json:"rules"`
 	} `json:"routing"`
 	Outbounds []Outbound `json:"outbounds"`
+	UPnP      *UPnP      `json:"upnp,omitempty"`
 	Capture   Capture    `json:"capture,omitempty"`
 }
 
@@ -110,6 +111,10 @@ type DNS struct {
 
 type UDP struct {
 	SessionTimeout int `json:"sessionTimeout,omitempty"`
+}
+
+type UPnP struct {
+	Enabled bool `json:"enabled"`
 }
 
 type Capture struct {

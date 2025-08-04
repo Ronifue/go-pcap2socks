@@ -9,6 +9,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/DaniilSokolyuk/go-pcap2socks/cfg"
 	"github.com/DaniilSokolyuk/go-pcap2socks/common/pool"
 	"github.com/DaniilSokolyuk/go-pcap2socks/core/adapter"
 	"github.com/DaniilSokolyuk/go-pcap2socks/proxy"
@@ -116,14 +117,16 @@ func setupUPnP(session *UDPSession, port int) {
 	}
 }
 
-func HandleUDPConn(uc adapter.UDPConn) {
+func HandleUDPConn(uc adapter.UDPConn, config *cfg.Config) {
 	metadata := uc.MD()
 
 	session := &UDPSession{}
 
-	// Setup UPnP port mapping for the source port
-	_, srcPort := parseAddr(metadata.Addr())
-	setupUPnP(session, int(srcPort))
+	if config != nil && config.UPnP != nil && config.UPnP.Enabled {
+		// Setup UPnP port mapping for the source port
+		_, srcPort := parseAddr(metadata.Addr())
+		setupUPnP(session, int(srcPort))
+	}
 
 	pc, err := proxy.DialUDP(metadata)
 	if err != nil {
